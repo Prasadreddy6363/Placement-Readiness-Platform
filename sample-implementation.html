@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KodNest Premium Build System</title>
+    <link rel="stylesheet" href="kodnest-design-system.css">
+</head>
+<body>
+    <div class="kodnest-page">
+        <!-- TOP BAR -->
+        <header class="kodnest-top-bar">
+            <div class="kodnest-top-bar__left">KodNest</div>
+            <div class="kodnest-top-bar__center">Step 3 / 5</div>
+            <div class="kodnest-top-bar__right">
+                <span class="status-badge status-badge--in-progress">In Progress</span>
+            </div>
+        </header>
+
+        <!-- CONTEXT HEADER -->
+        <section class="kodnest-context-header">
+            <h1 class="kodnest-context-header__title">Build Authentication System</h1>
+            <p class="kodnest-context-header__subtitle">
+                Implement secure user authentication with JWT tokens and role-based access control
+            </p>
+        </section>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="kodnest-content-area">
+            <!-- PRIMARY WORKSPACE (70%) -->
+            <div class="kodnest-primary-workspace">
+                <div class="kodnest-card">
+                    <div class="kodnest-card__header">
+                        <h3 class="kodnest-card__title">Authentication Implementation</h3>
+                    </div>
+                    <div class="kodnest-card__content">
+                        <div class="mb-sm">
+                            <label for="auth-code" class="d-block mb-xxs">Implementation Code</label>
+                            <textarea 
+                                id="auth-code" 
+                                class="kodnest-textarea"
+                                placeholder="Paste your authentication implementation code here..."
+                            ></textarea>
+                        </div>
+                        
+                        <div class="mb-sm">
+                            <label for="test-cases" class="d-block mb-xxs">Test Cases</label>
+                            <textarea 
+                                id="test-cases" 
+                                class="kodnest-textarea"
+                                placeholder="Enter test cases to validate authentication..."
+                            ></textarea>
+                        </div>
+                        
+                        <div class="kodnest-card__footer">
+                            <button class="kodnest-button kodnest-button--primary">Run Tests</button>
+                            <button class="kodnest-button kodnest-button--secondary">Save Draft</button>
+                            <button class="kodnest-button kodnest-button--secondary kodnest-button--sm">View Logs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kodnest-card mt-md">
+                    <div class="kodnest-card__header">
+                        <h3 class="kodnest-card__title">Implementation Progress</h3>
+                    </div>
+                    <div class="kodnest-card__content">
+                        <div class="mb-xs">
+                            <div class="kodnest-checkbox">
+                                <input type="checkbox" id="ui-built">
+                                <label for="ui-built">UI Components Created</label>
+                            </div>
+                        </div>
+                        <div class="mb-xs">
+                            <div class="kodnest-checkbox">
+                                <input type="checkbox" id="logic-implemented">
+                                <label for="logic-implemented">Authentication Logic Implemented</label>
+                            </div>
+                        </div>
+                        <div class="mb-xs">
+                            <div class="kodnest-checkbox">
+                                <input type="checkbox" id="tests-passed">
+                                <label for="tests-passed">All Tests Passing</label>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="kodnest-checkbox">
+                                <input type="checkbox" id="deployed">
+                                <label for="deployed">Successfully Deployed</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECONDARY PANEL (30%) -->
+            <div class="kodnest-secondary-panel">
+                <div class="kodnest-card mb-md">
+                    <div class="kodnest-card__header">
+                        <h4 class="kodnest-card__title">Step Instructions</h4>
+                    </div>
+                    <div class="kodnest-card__content">
+                        <p>
+                            Implement JWT-based authentication with the following requirements:
+                        </p>
+                        <ul class="mb-sm">
+                            <li>User registration and login endpoints</li>
+                            <li>Password hashing with bcrypt</li>
+                            <li>JWT token generation and validation</li>
+                            <li>Role-based access control</li>
+                            <li>Token refresh mechanism</li>
+                        </ul>
+                        <p>
+                            Ensure all security best practices are followed and test thoroughly.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="kodnest-card">
+                    <div class="kodnest-card__header">
+                        <h4 class="kodnest-card__title">Quick Prompt</h4>
+                    </div>
+                    <div class="kodnest-card__content">
+                        <textarea 
+                            class="kodnest-textarea mb-xs"
+                            readonly
+                        >Create a secure authentication system with JWT tokens, bcrypt password hashing, and role-based access control. Include registration, login, and token refresh endpoints.</textarea>
+                        <div class="d-flex gap-xs">
+                            <button class="kodnest-button kodnest-button--secondary kodnest-button--sm flex-1">
+                                Copy
+                            </button>
+                            <button class="kodnest-button kodnest-button--primary kodnest-button--sm flex-1">
+                                Build in Lovable
+                            </button>
+                        </div>
+                    </div>
+                    <div class="kodnest-card__footer">
+                        <button class="kodnest-button kodnest-button--secondary kodnest-button--sm">
+                            It Worked
+                        </button>
+                        <button class="kodnest-button kodnest-button--secondary kodnest-button--sm">
+                            Error
+                        </button>
+                        <button class="kodnest-button kodnest-button--secondary kodnest-button--sm">
+                            Add Screenshot
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- PROOF FOOTER -->
+        <footer class="kodnest-proof-footer">
+            <div class="kodnest-proof-checklist">
+                <div class="proof-item">
+                    <input type="checkbox" id="proof-ui">
+                    <label for="proof-ui">UI Built</label>
+                </div>
+                <div class="proof-item">
+                    <input type="checkbox" id="proof-logic">
+                    <label for="proof-logic">Logic Working</label>
+                </div>
+                <div class="proof-item">
+                    <input type="checkbox" id="proof-test">
+                    <label for="proof-test">Test Passed</label>
+                </div>
+                <div class="proof-item">
+                    <input type="checkbox" id="proof-deploy">
+                    <label for="proof-deploy">Deployed</label>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Simple interaction handlers for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Button hover effects
+            const buttons = document.querySelectorAll('.kodnest-button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-1px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Proof checklist validation
+            const proofCheckboxes = document.querySelectorAll('.kodnest-proof-footer input[type="checkbox"]');
+            proofCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        // In a real implementation, this would require proof input
+                        console.log(`Proof required for: ${this.nextElementSibling.textContent}`);
+                    }
+                });
+            });
+
+            // Copy button functionality
+            const copyButton = document.querySelector('.kodnest-button--secondary:contains("Copy")');
+            if (copyButton) {
+                copyButton.addEventListener('click', function() {
+                    const textarea = this.closest('.kodnest-card').querySelector('textarea[readonly]');
+                    textarea.select();
+                    document.execCommand('copy');
+                    // Visual feedback would be added in production
+                });
+            }
+        });
+    </script>
+</body>
+</html>

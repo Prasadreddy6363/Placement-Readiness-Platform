@@ -1,0 +1,505 @@
+/* KODNEST PREMIUM BUILD SYSTEM */
+/* Design System CSS Implementation */
+
+/* =============================================================================
+   FOUNDATION
+============================================================================= */
+
+:root {
+  /* COLOR SYSTEM */
+  --color-background: #F7F6F3;
+  --color-text-primary: #111111;
+  --color-accent: #8B0000;
+  --color-success: #2E8B57;
+  --color-warning: #D2691E;
+  --color-border: #E5E5E5;
+  --color-border-hover: #CCCCCC;
+  
+  /* TYPOGRAPHY */
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* SPACING SYSTEM */
+  --space-xxs: 8px;
+  --space-xs: 16px;
+  --space-sm: 24px;
+  --space-md: 40px;
+  --space-lg: 64px;
+  
+  /* SIZING */
+  --border-radius: 4px;
+  --transition-base: 150ms ease-in-out;
+  --max-text-width: 720px;
+}
+
+/* =============================================================================
+   BASE RESET & TYPOGRAPHY
+============================================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 48px;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 36px;
+  letter-spacing: -0.3px;
+}
+
+h3 {
+  font-size: 28px;
+  letter-spacing: -0.2px;
+}
+
+h4 {
+  font-size: 22px;
+  letter-spacing: -0.1px;
+}
+
+/* BODY TEXT */
+p {
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+  max-width: var(--max-text-width);
+}
+
+/* =============================================================================
+   LAYOUT SYSTEM
+============================================================================= */
+
+/* GLOBAL PAGE STRUCTURE */
+.kodnest-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP BAR */
+.kodnest-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.kodnest-top-bar__left {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.kodnest-top-bar__center {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+.kodnest-top-bar__right .status-badge {
+  padding: var(--space-xxs) var(--space-xs);
+  border-radius: var(--border-radius);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge--not-started {
+  background-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.status-badge--in-progress {
+  background-color: var(--color-warning);
+  color: white;
+}
+
+.status-badge--shipped {
+  background-color: var(--color-success);
+  color: white;
+}
+
+/* CONTEXT HEADER */
+.kodnest-context-header {
+  padding: var(--space-md) var(--space-lg);
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kodnest-context-header__title {
+  font-size: 48px;
+  margin-bottom: var(--space-xxs);
+  letter-spacing: -0.5px;
+}
+
+.kodnest-context-header__subtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0.8;
+  max-width: var(--max-text-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* MAIN CONTENT LAYOUT */
+.kodnest-content-area {
+  display: flex;
+  flex: 1;
+  padding: var(--space-lg);
+  gap: var(--space-lg);
+}
+
+/* PRIMARY WORKSPACE */
+.kodnest-primary-workspace {
+  flex: 0 0 70%;
+  min-width: 0;
+}
+
+/* SECONDARY PANEL */
+.kodnest-secondary-panel {
+  flex: 0 0 30%;
+  min-width: 0;
+}
+
+/* PROOF FOOTER */
+.kodnest-proof-footer {
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  position: sticky;
+  bottom: 0;
+}
+
+.kodnest-proof-checklist {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.proof-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* =============================================================================
+   COMPONENTS
+============================================================================= */
+
+/* BUTTONS */
+.kodnest-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--border-radius);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.kodnest-button:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Primary Button */
+.kodnest-button--primary {
+  background-color: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+}
+
+.kodnest-button--primary:hover {
+  background-color: #6b0000;
+  border-color: #6b0000;
+  transform: translateY(-1px);
+}
+
+/* Secondary Button */
+.kodnest-button--secondary {
+  background-color: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.kodnest-button--secondary:hover {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+/* Small Button */
+.kodnest-button--sm {
+  padding: var(--space-xxs) var(--space-xs);
+  font-size: 13px;
+}
+
+/* ICON BUTTON */
+.kodnest-button--icon {
+  padding: var(--space-xxs);
+  min-width: 32px;
+  min-height: 32px;
+}
+
+/* CARDS */
+.kodnest-card {
+  background-color: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-sm);
+  transition: border-color var(--transition-base);
+}
+
+.kodnest-card:hover {
+  border-color: var(--color-border-hover);
+}
+
+.kodnest-card__header {
+  margin-bottom: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kodnest-card__title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin: 0;
+}
+
+.kodnest-card__content {
+  margin-bottom: var(--space-xs);
+}
+
+.kodnest-card__footer {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+/* INPUTS */
+.kodnest-input {
+  width: 100%;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  background-color: white;
+  transition: all var(--transition-base);
+}
+
+.kodnest-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.1);
+}
+
+.kodnest-input:hover {
+  border-color: var(--color-border-hover);
+}
+
+/* TEXTAREA */
+.kodnest-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  background-color: white;
+  transition: all var(--transition-base);
+}
+
+.kodnest-textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.1);
+}
+
+/* CHECKBOXES */
+.kodnest-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  cursor: pointer;
+  user-select: none;
+}
+
+.kodnest-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+============================================================================= */
+
+/* SPACING */
+.m-0 { margin: 0; }
+.m-xxs { margin: var(--space-xxs); }
+.m-xs { margin: var(--space-xs); }
+.m-sm { margin: var(--space-sm); }
+.m-md { margin: var(--space-md); }
+.m-lg { margin: var(--space-lg); }
+
+.mt-0 { margin-top: 0; }
+.mt-xxs { margin-top: var(--space-xxs); }
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+
+.mb-0 { margin-bottom: 0; }
+.mb-xxs { margin-bottom: var(--space-xxs); }
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+
+.p-0 { padding: 0; }
+.p-xxs { padding: var(--space-xxs); }
+.p-xs { padding: var(--space-xs); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+
+.pt-0 { padding-top: 0; }
+.pt-xxs { padding-top: var(--space-xxs); }
+.pt-xs { padding-top: var(--space-xs); }
+.pt-sm { padding-top: var(--space-sm); }
+.pt-md { padding-top: var(--space-md); }
+.pt-lg { padding-top: var(--space-lg); }
+
+.pb-0 { padding-bottom: 0; }
+.pb-xxs { padding-bottom: var(--space-xxs); }
+.pb-xs { padding-bottom: var(--space-xs); }
+.pb-sm { padding-bottom: var(--space-sm); }
+.pb-md { padding-bottom: var(--space-md); }
+.pb-lg { padding-bottom: var(--space-lg); }
+
+/* TEXT ALIGNMENT */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* DISPLAY */
+.d-block { display: block; }
+.d-flex { display: flex; }
+.d-inline-flex { display: inline-flex; }
+.d-none { display: none; }
+
+/* FLEX UTILITIES */
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+
+.align-center { align-items: center; }
+.align-start { align-items: flex-start; }
+.align-end { align-items: flex-end; }
+
+.flex-wrap { flex-wrap: wrap; }
+.flex-nowrap { flex-wrap: nowrap; }
+
+/* WIDTH UTILITIES */
+.w-full { width: 100%; }
+.w-auto { width: auto; }
+
+/* =============================================================================
+   RESPONSIVE DESIGN
+============================================================================= */
+
+@media (max-width: 1024px) {
+  .kodnest-content-area {
+    flex-direction: column;
+    padding: var(--space-md);
+  }
+  
+  .kodnest-primary-workspace,
+  .kodnest-secondary-panel {
+    flex: 1;
+  }
+  
+  .kodnest-context-header__title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kodnest-top-bar {
+    padding: var(--space-xxs) var(--space-xs);
+    flex-direction: column;
+    gap: var(--space-xxs);
+  }
+  
+  .kodnest-context-header {
+    padding: var(--space-sm) var(--space-xs);
+  }
+  
+  .kodnest-context-header__title {
+    font-size: 28px;
+  }
+  
+  .kodnest-proof-checklist {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+  
+  .kodnest-card {
+    padding: var(--space-xs);
+  }
+}
+
+/* =============================================================================
+   ANIMATION DISABLED FOR CALM EXPERIENCE
+============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
